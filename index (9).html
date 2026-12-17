@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Збери повстання: козацькі повстання кінця XVI - першої половини XVII ст.</title>
+<meta name="claude:search" content="Інтерактивна дошка-гра ZNOHUB для повторення козацько-селянських повстань 1591-1638 рр.: учні розкладають картки з роками, ключовими подіями і наслідками до ватажків (Косинський, Наливайко, Жмайло, Федорович, Сулима, Павлюк, Острянин і Гуня). Миттєва перевірка, лічильник помилок, таймер, показ відповідей.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/google-sans@5.3.4/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/google-sans@5.3.4/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/google-sans@5.3.4/700.css">
+<style>
+:root{color-scheme:light;--red:#EB261D;--deep:#B0150E;--pink:#FFDBDB;--blush:#FFF0EF;--tile:#FDE6E4;--ink:#000614;--mute:#5d5f6b;--ok:#1f8a4c;--okbg:#E6F5EC}
+*{box-sizing:border-box;min-width:0}
+html,body{min-height:100%}
+body{margin:0;background:var(--blush);color:var(--ink);font:16px/1.35 "Google Sans",system-ui,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:1400px;margin:0 auto;padding:12px max(1.6vw,10px) 24px;display:flex;flex-direction:column;gap:12px}
+.top{display:flex;align-items:center;gap:16px;background:#fff;border-radius:999px;padding:8px 10px 8px 22px;box-shadow:0 2px 0 var(--pink)}
+.dots{display:flex;gap:7px}.dots i{width:13px;height:13px;border-radius:50%;display:block}
+.logo{height:26px;width:auto}
+.ttl{font-weight:700;color:var(--red);font-size:18px;white-space:nowrap}
+.score{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.team{cursor:default;display:flex;align-items:center;gap:10px;border-radius:999px;padding:6px 8px 6px 16px;background:var(--blush);font-weight:500;border:2px solid transparent;transition:.2s}
+.team b{background:#fff;color:var(--red);border-radius:999px;min-width:44px;text-align:center;padding:4px 10px;font-size:20px}
+.team.on{border-color:var(--red);background:var(--pink)}
+.team span[contenteditable]{outline:none;border-bottom:1px dashed transparent}
+.team span[contenteditable]:focus{border-bottom-color:var(--red)}
+.timer{font-weight:700;font-variant-numeric:tabular-nums;color:var(--red);background:var(--blush);border:2px solid var(--pink);border-radius:999px;padding:7px 16px;min-width:92px}
+.timer.run{border-color:var(--red)}
+.hint{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.hint p{margin:0;color:var(--mute);font-size:15px}
+.hint p b{color:var(--red)}
+.ctrl{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:0;border-radius:999px;padding:9px 20px;min-height:42px;font-weight:700;background:var(--red);color:#fff;box-shadow:0 6px 16px -8px var(--deep)}
+.btn:hover{background:var(--deep)}
+.btn.ghost{background:#fff;color:var(--red);border:2px solid var(--red);box-shadow:none}
+.btn.ghost:hover{background:var(--pink)}
+/* board */
+.board{background:#fff;border-radius:24px;padding:14px;box-shadow:0 2px 0 var(--pink);display:grid;grid-template-columns:minmax(170px,1.05fr) minmax(110px,.6fr) minmax(200px,1.25fr) minmax(240px,1.6fr);gap:8px}
+.hd{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--red);padding:2px 10px 4px}
+.lead{background:var(--red);color:#fff;border-radius:16px;padding:10px 14px;font-weight:700;display:flex;align-items:center;gap:10px;min-height:58px}
+.lead em{font-style:normal;font-size:13px;font-weight:700;background:#fff;color:var(--red);border-radius:999px;width:26px;height:26px;display:grid;place-items:center;flex:none}
+.slot{border:2px dashed #F5A9A3;background:var(--blush);border-radius:16px;min-height:58px;display:flex;align-items:center;padding:8px 12px;color:#c98a85;font-size:14px;transition:background .15s,border-color .15s}
+.slot.target{border-color:var(--red);background:var(--pink);cursor:pointer}
+.slot.over{border-style:solid;border-color:var(--red);background:var(--pink)}
+.slot.done{border:2px solid var(--ok);background:var(--okbg);color:var(--ink);font-size:15px;font-weight:500}
+.slot.shown{border:2px solid var(--red);background:#fff;color:var(--ink);font-size:15px}
+.slot.bad{animation:bad .45s}
+@keyframes bad{0%,100%{transform:none}20%{transform:translateX(-6px);background:#FFC9C4}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+.slot.done::before{content:"✓";color:var(--ok);font-weight:700;margin-right:8px}
+/* pool */
+.pool{display:flex;flex-direction:column;gap:10px}
+.lane{background:#fff;border-radius:20px;padding:10px 12px;display:flex;gap:10px;align-items:flex-start;box-shadow:0 2px 0 var(--pink)}
+.lane h3{margin:0;flex:none;width:112px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--red);padding-top:9px}
+.cards{display:flex;flex-wrap:wrap;gap:8px;flex:1}
+.card{background:var(--tile);border:2px solid transparent;border-radius:14px;padding:8px 14px;font-size:15px;font-weight:500;cursor:grab;user-select:none;max-width:360px;transition:transform .12s,border-color .12s,box-shadow .12s}
+.card:hover{transform:translateY(-2px);box-shadow:0 6px 14px -8px var(--deep)}
+.card.sel{border-color:var(--red);background:#fff;box-shadow:0 0 0 4px var(--pink)}
+.card.y{font-weight:700;color:var(--red);font-size:17px}
+.empty{color:var(--mute);font-size:14px;padding-top:8px}
+/* finish */
+.finish{position:fixed;inset:0;background:rgba(0,6,20,.35);display:grid;place-items:center;padding:20px;z-index:5}
+.finish .box{background:#fff;border-radius:28px;padding:30px 34px;text-align:center;max-width:520px;box-shadow:0 20px 60px -20px rgba(0,0,0,.4)}
+.finish h2{margin:0 0 8px;color:var(--red);font-size:30px}
+.finish p{margin:0 0 18px;font-size:18px}
+.hidden{display:none!important}
+@media(max-width:900px){.board{grid-template-columns:1fr 1fr}.hd{display:none}.lead{grid-column:1/-1}.lane{flex-direction:column}.lane h3{width:auto;padding:0}}
+@media(max-width:700px){.ttl{display:none}.top{border-radius:22px;flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <span class="dots"><i style="background:#F06B60"></i><i style="background:#F2C14E"></i><i style="background:#5CC55C"></i></span>
+  <img class="logo" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPwAAAA1CAYAAABlTIYbAAAJsklEQVR4Xu2dT+hmUxjHn5+YbNiYKGxEYaHGn0SJlMUMi7GQKFKkFAsWCgsLasxGFEqJmih/Viz8KVJsSP5mgcVkgyIrs2NBn9+85zfX/d0/3+fcc+6973vPp95mmu6c99xzzvd5nnPOc867ZXv2WmGjeFB4m5/M7H3huaVxkZntF176ZTM7Jjw3O7aK4DeOf4U3+tbMLhWeWxoYy2eEl77YzH4UnpsdJ82uRoVCIRtF8IXCgiiCLxQWRBF8obAgiuALhQVRBF8oLIgi+EJhQRTBFwoLogi+UFgQRfCFwoIogi8UFkQRfKGQh7PN7JQ8Rcdzcvx/LWwYDNDTK6fFOFH3s5n9uq4nw0aEtrvVzO4ys30t38uBpQ/M7Dkz+23Euv0PBM+RwKloGkynmdk5qwodNbN/eip3lZkdXA3UemPTyPC0mX08ZUNXoL3nIiLa+lkzu1sYAIcTDNYDZnZI+K6bIvsqd/l16MvXO0RehbHJ55HVPz5kZi8I4zspCP6HpCX6QNj1c8X3VI4o/mFmZzUUqQ7UYABerZRxp5m95qtmNBije3sEhVE6YmZvRQ7yGPBInOlWhB5goPKhvrGCvFAUB5FGjBfMXX4Vb/vV4Rgun1GFP+UcHo/R16lnrgZmgDnRU2b2l3OwVkH8nBnHG+QAY8Rg4Ds+E+qJUaLj8fo561WFdvWIve6pqCv9sFQ+GdB+TcL/22zbCGdnSsE/Lr4dAxMB0SA0TAiJhvLeqtxUCyuUwwUKQ4wRUC+ET3QwZ+iH3+e4MDUCGMzUYERzOaEdphI8YXXf3LwKoqdBUkO5vyQYtHh1ylFuS1EhOpi7F2Xgp2i/wnEw9nfkbIwpBM+8fKw5tMLQQUvkgVfPYfXxou8mMEg5Ce1XSANTzmwL6VMI/ro07ZIUBu3bESUi9hyRR5UbzeyLiLqNSX2tpTAMFtKJGpMztuAJWeZ6+R/CUm58DTBnzy32AAt7rGPMGaZH2TzTAvk0xzuPLfjbcrxEQpiDq4t4Xq/7ysB6Iqi5L+SxJ12w7Wkr/R3yQGLAyCc3oGMKnv3GMe7yppGJJGj0GJ4Q/hOrqW0ZVXWozx6z7fyCrdW+ayws5KkGyQv1pI+uXn34u7cNaZPsK80zhbbi+mr6mtwR+purwOlz8gpoTy/Jc2RIvKGSsZDBRiisQFZRTtruCmfVs5p40wcLZWwZdu0iYFBUHquVRWYbaaueMqrcv8qOS0lT232++h6iCgyNygML/JELckoe7WggHB39TnLVN84FXgxosh8NwcMzp475MH9Vxc5znm04D4ROWNG2tQF2BLCwHm91Q0cFvB6M7K86dGCsofVMO/qgTfBIXesqCJ9nVOjrXFHIHOF9u8RehUQzvL/H2GNAkzEkpH9DrAWhYjILVYOyCZ36wMJe0PdQhVs6nvV2AAJtyqJCZOHMgJcug+SBkFMxxDxDqK9yufrgmoNnjxnbNzveW3WqErGCZzFBrQh517m41lEwoifhR6Et7RTPpb53FaKhJtFj8fGenugDugySCm3Rl9pcBU+veqa5Ly6mQs0WrYMBVcciJGvPWMGriwmE255B5YHB510EfNPzBQ0M8axtqZN0/rkOMUFsHnwVTg96KavwJ2BKpkRHbTDVVA39pIL3pP7d1/q6w/kwogg6SG3kpnlo03zcA0aqaQ2AehEJebbuhiZmxBjiL8WX5Vz4ppMin0Tt70tSNabXwyMCdcXbmy/vhcsEYlAH+vkNhado+HBopwnWI9S929j5P6jfUSfFIN8EYtuvjppcc1mqRvMK/kXHF88pXz4VqRo+nABsiiJuT1XZQjZinU2d77LVsAWP4Fl0UueOsVtOS4K2PHXAC+8f8H8Lw+BYcArUaFNN8urFI3hObSnMOV9+LrCO0HTbDzwsVjKVlyn4abqFKQY1dTbVFEIWPKuEqpWZe778EFKIDLGzKt9k3VnQU6Oowm6GClHt31TR1RVjd6Li4ZlnqqmVY+XLT8XQUC6IvWk7B7Gr+9ww1km9KTgv8ktTCbEP1fn1cX3fAyu+Fp/rRRE8udsqufPlp4bkk1hSih28OQhzQPWgsdufQ4XIRSYqajjeBo5Ujea+VyvVR5/g2etVr23KmS8/F2IF3yV2zrl7PDuo+7frSsw+/lABgrqIBiSfDTkzoJzKDKiGspc+wXPCRyFnvvzc8IoTmLM3hfGxVx2/NLdGEVGnITFnwblJNgUeY+oRbRV2vDyXsSbLf+gSPBZTDTly5svPjeedFWqLfGLFDrGRxtR4piEeD8pNRanuFPQYU0TrTXslauaIrIrXwRB1oF0+uyKQLsGrFjNnvvwc4XSUZ5vkjIaXGCL2mMM7c4ITZircM9gXNnOzrzrtVPhKeagCC9r0Z189gbR074WnqoMhamBRmavcMZZ8+DtXnu9Md9oEz4qxajGxiMGieP8cmg8+FZ5sOFKRw3uGH6lQI6cmYo5jzol3HJXBuDFoGY91QTHW8JSe0FjBe5IN6E/qSaRR96wIEaFTVzUtPaBOlcPPl7VpFvFvn+Fo+jFJGtYTRqhbdk2wjaeuE8wJ5lRENqpwsep03tBV5E3IYIyZjlTHY4p27IO0cK84Ifx8VCpUx6KcYqQNt5o8fOxCxNLgJKB68g6Gip3DSMkWbyZmiOEa2o4qngs/coBhU/qbCEJtkwN1wRNypg6RNpVwjn0MiCY26TASA9mzDjIFRCKe9YbUXCkW+KT4HByqC149rlc4DqL33pfnhUGnXOO1bnhuK5oK7qrzTG9TwTkL9XINdVoJ+6qCZ+KvhgaFE7DV5L2xRsVzQeK6QbsNOdM/Ftw/55m6DYU+9yQAeXZtDlcFr15bVdhNuLHG0/hd4FWIHNZ9Rb4PBnauuTIiTVE2fcuhHE9CTiwYQG+ff+T4sp2Q3vMTS4V26CyuzPZcUFgFobOgRSKTJ0llnWGuzEBP6UVpR6Iuyk4hemBalcqg1wk/VuLx7AEMkvIjFxisY3h4tuFSJi4Uji+whV8cQfx0aNMiFf9GRzCQuL0WoSsrs5sGAx2BKgO3DwROO4Y5MKJP5Z0x6PRTinoGMPDqdeFtcGit6x0ZZ9v3SyJ4z7VVBR94acRPh4afHcIQhA//hudgIKmLNJsK709OBoLyro4THWA0ademfX7vFmoXoZ5MuahnTGRCBBLqm8LAUyfGEcYDYxQcTPjpsB2DsmV79qY4ZRQLhynqoStbg8piztFIkbBvSWf1EVv+1Cj9SSJQTPgIucuvwlg4aGZ7zXadoDtiZn+abWfuKdOf6rhK3beUfY3Z9rFeLjqt333IaTfSXvkzhcCj+Q/7hsdRuOeDrAAAAABJRU5ErkJggg==" alt="znohub.">
+  <span class="ttl">Збери повстання</span>
+  <div class="score">
+    <span class="team on">Зібрано<b id="s0">0/21</b></span>
+    <span class="team">Помилок<b id="s1">0</b></span>
+    <button class="timer" id="timer" title="Запустити / зупинити таймер">⏱ 00:00</button>
+  </div>
+</header>
+
+<div class="hint">
+  <p>Оберіть картку, потім клітинку (або перетягніть). <b>Правильно</b> — картка стає на місце, <b>помилка</b> — картка повертається вниз.</p>
+  <div class="ctrl">
+    <button class="btn ghost" id="reveal">Показати всі відповіді</button>
+    <button class="btn" id="reset">Заново</button>
+  </div>
+</div>
+
+<section class="board" id="board">
+  <div class="hd">Ватажок</div><div class="hd">Роки</div><div class="hd">Ключова подія</div><div class="hd">Що запам’ятати</div>
+</section>
+
+<section class="pool" id="pool"></section>
+</div>
+
+<div class="finish hidden" id="finish"><div class="box">
+  <h2>Дошку зібрано!</h2>
+  <p id="fres"></p>
+  <button class="btn ghost" id="view">Переглянути дошку</button> <button class="btn" id="again">Зіграти ще раз</button>
+</div></div>
+
+<script>
+const DATA=[
+ ['Криштоф Косинський','1591-1593','поразка під П’яткою','перший великий збройний виступ козацтва за свої права'],
+ ['Северин Наливайко','1594-1596','поразка на р. Солониця','набуло рис козацької війни; ватажка стратили у Варшаві'],
+ ['Марко Жмайло','1625','битва на Куруковому озері','Куруківська угода: реєстр 6 тис., 6 полків'],
+ ['Тарас Федорович (Трясило)','1630','«Тарасова ніч», бої під Переяславом','Переяславська угода: реєстр 8 тис., право обирати гетьмана'],
+ ['Іван Сулима','1635','знищення фортеці Кодак','уряд переглянув реєстр і вилучив усіх бунтівників'],
+ ['Павло Павлюк (Бут)','1637','поразка під Кумейками','причина повстання — скорочення реєстру'],
+ ['Яків Острянин, Дмитро Гуня','1638','невдача під Жовнином','«Ординація Війська Запорозького», «золотий спокій»']
+];
+const COLS=['Роки','Ключові події','Що запам’ятати'];
+const $=s=>document.querySelector(s);
+let sel=null, team=0, score=[0,0], placed=0, misses=0, t=0, tick=null;
+
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+
+function build(){
+  const b=$('#board'); b.querySelectorAll('.lead,.slot').forEach(e=>e.remove());
+  DATA.forEach((r,i)=>{
+    const l=document.createElement('div'); l.className='lead'; l.innerHTML='<em>'+(i+1)+'</em><span>'+r[0]+'</span>'; b.append(l);
+    for(let c=1;c<=3;c++){const s=document.createElement('div'); s.className='slot'; s.dataset.r=i; s.dataset.c=c; s.textContent='?'; b.append(s); hookSlot(s)}
+  });
+  const p=$('#pool'); p.innerHTML='';
+  for(let c=1;c<=3;c++){
+    const lane=document.createElement('div'); lane.className='lane';
+    lane.innerHTML='<h3>'+COLS[c-1]+'</h3><div class="cards" data-c="'+c+'"></div>';
+    const box=lane.querySelector('.cards');
+    shuffle(DATA.map((r,i)=>i)).forEach(i=>{
+      const k=document.createElement('div'); k.className='card'+(c===1?' y':''); k.textContent=DATA[i][c];
+      k.dataset.r=i; k.dataset.c=c; k.draggable=true; k.tabIndex=0; hookCard(k); box.append(k)
+    });
+    p.append(lane)
+  }
+  sel=null; placed=0; misses=0; score=[0,0]; setTeam(0); paint(); stopT(); t=0; showT(); $('#finish').classList.add('hidden')
+}
+function paint(){ $('#s0').textContent=placed+'/'+DATA.length*3; $('#s1').textContent=misses }
+function setTeam(){}
+function targets(){ document.querySelectorAll('.slot').forEach(s=>s.classList.toggle('target',!!sel && s.dataset.c===sel.dataset.c && !s.classList.contains('done') && !s.classList.contains('shown'))) }
+function choose(k){ if(sel) sel.classList.remove('sel'); sel=(sel===k)?null:k; if(sel) sel.classList.add('sel'); targets() }
+function hookCard(k){
+  k.addEventListener('click',()=>choose(k));
+  k.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose(k)}});
+  k.addEventListener('dragstart',e=>{ if(sel!==k) choose(k); e.dataTransfer.setData('text/plain','x'); e.dataTransfer.effectAllowed='move' });
+  k.addEventListener('dragend',()=>document.querySelectorAll('.slot.over').forEach(s=>s.classList.remove('over')));
+}
+function hookSlot(s){
+  s.addEventListener('click',()=>{ if(sel) drop(s) });
+  s.addEventListener('dragover',e=>{ if(sel && s.dataset.c===sel.dataset.c && !s.classList.contains('done')){e.preventDefault(); s.classList.add('over')} });
+  s.addEventListener('dragleave',()=>s.classList.remove('over'));
+  s.addEventListener('drop',e=>{ e.preventDefault(); s.classList.remove('over'); if(sel) drop(s) });
+}
+function drop(s){
+  if(s.classList.contains('done')||s.classList.contains('shown')) return;
+  if(s.dataset.c!==sel.dataset.c){ s.classList.remove('bad'); void s.offsetWidth; s.classList.add('bad'); return }
+  if(!tick) startT();
+  if(s.dataset.r===sel.dataset.r){
+    s.textContent=sel.textContent; s.classList.add('done'); s.classList.remove('target');
+    const box=sel.parentNode; sel.remove(); sel=null;
+    if(!box.children.length) box.innerHTML='<span class="empty">Усі картки розкладено ✓</span>';
+    placed++; paint(); targets();
+    if(placed===DATA.length*3) finish()
+  } else {
+    misses++; s.classList.remove('bad'); void s.offsetWidth; s.classList.add('bad');
+    sel.classList.remove('sel'); sel=null; targets(); paint()
+  }
+}
+function finish(){
+  stopT();
+  $('#fres').innerHTML='Усі 21 картку розкладено.<br>Час: <b>'+fmt(t)+'</b> · помилок: <b>'+misses+'</b>';
+  $('#finish').classList.remove('hidden')
+}
+function fmt(x){return String(x/60|0).padStart(2,'0')+':'+String(x%60).padStart(2,'0')}
+function showT(){ $('#timer').textContent='⏱ '+fmt(t) }
+function startT(){ if(tick) return; tick=setInterval(()=>{t++;showT()},1000); $('#timer').classList.add('run') }
+function stopT(){ clearInterval(tick); tick=null; $('#timer').classList.remove('run') }
+
+$('#timer').addEventListener('click',()=>tick?stopT():startT());
+$('#reset').addEventListener('click',build);
+$('#again').addEventListener('click',build);
+$('#view').addEventListener('click',()=>$('#finish').classList.add('hidden'));
+$('#reveal').addEventListener('click',()=>{
+  stopT();
+  document.querySelectorAll('.slot').forEach(s=>{ if(!s.classList.contains('done')){ s.textContent=DATA[s.dataset.r][s.dataset.c]; s.classList.add('shown'); s.classList.remove('target') } });
+  document.querySelectorAll('.cards').forEach(b=>b.innerHTML='<span class="empty">Відповіді на дошці</span>'); sel=null
+});
+build();
+</script>
+</body>
+</html>
